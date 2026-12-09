@@ -22,7 +22,7 @@ const errorMessage = document.getElementById("errorMessage");
 
 // 2. Backend API URL
 
-const API_URL = "/api/explain";
+const API = "https://ai-code-explainer-api-zml4.onrender.com/api";
 
 
 // 3. Show Error Message
