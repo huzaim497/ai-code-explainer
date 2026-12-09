@@ -116,7 +116,7 @@ explainBtn.addEventListener("click", async () => {
     try {
 
         // Send request to FastAPI backend
-        const response = await fetch(API_URL, {
+        const response = await fetch(`${API}/explain`, {
 
             method: "POST",
 
