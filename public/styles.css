@@ -1,6 +1,7 @@
-/* =================================
-   1. Global Reset and Variables
-================================= */
+
+/* =========================================
+   AI CODE EXPLAINER - 3D PREMIUM UI
+========================================= */
 
 * {
     margin: 0;
@@ -9,163 +10,191 @@
 }
 
 :root {
-    --background: #080d1a;
-    --surface: #111a2e;
-    --surface-light: #192640;
-    --primary: #3978f6;
-    --primary-hover: #2862d8;
-    --text-primary: #f1f5ff;
-    --text-secondary: #9baac4;
-    --border: #263651;
-    --success: #22c55e;
-    --danger: #ef4444;
+    --bg: #070b18;
+    --surface: rgba(18, 27, 49, 0.88);
+    --surface2: #111d35;
+    --blue: #5685ff;
+    --cyan: #48d9f5;
+    --text: #f3f6ff;
+    --muted: #9baac5;
+    --border: rgba(130, 160, 220, 0.17);
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--background);
-    color: var(--text-primary);
-    line-height: 1.6;
     min-height: 100vh;
+    font-family: Inter, Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(50, 91, 210, .23), transparent 38%),
+        radial-gradient(ellipse at 85% 75%, rgba(0, 190, 220, .12), transparent 35%),
+        var(--bg);
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
 .app-container {
     width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 30px 24px;
+    max-width: 1250px;
+    margin: auto;
+    padding: 28px 30px;
 }
 
-/* =================================
-   2. Header
-================================= */
+/* HEADER */
 
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--border);
+    padding: 20px 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(17, 27, 49, .75);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .25);
 }
 
 .brand h1 {
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+    background: linear-gradient(100deg, #ffffff, #75a5ff, #53dff3);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
 }
 
 .brand p {
-    color: var(--text-secondary);
-    font-size: 14px;
-    margin-top: 3px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .header-tag {
-    background: rgba(57, 120, 246, 0.15);
-    color: #77a5ff;
-    border: 1px solid rgba(57, 120, 246, 0.35);
-    padding: 7px 14px;
-    border-radius: 20px;
+    padding: 9px 17px;
+    border-radius: 30px;
+    color: #9bc4ff;
+    background: rgba(65, 120, 255, .14);
+    border: 1px solid rgba(90, 145, 255, .35);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
+    box-shadow: 0 0 22px rgba(65, 120, 255, .13);
 }
 
-/* =================================
-   3. Main Content
-================================= */
+/* MAIN */
 
 .main-content {
-    padding-top: 45px;
+    padding-top: 65px;
 }
 
 .intro-section {
     text-align: center;
-    max-width: 750px;
-    margin: 0 auto 40px;
+    max-width: 780px;
+    margin: 0 auto 48px;
+    animation: appear .8s ease;
 }
 
 .intro-section h2 {
-    font-size: 32px;
-    margin-bottom: 12px;
+    font-size: clamp(27px, 4vw, 43px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    line-height: 1.2;
+    margin-bottom: 17px;
+    background: linear-gradient(100deg, #fff, #8db5ff, #54e0ef);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
 }
 
 .intro-section p {
-    color: var(--text-secondary);
+    color: var(--muted);
     font-size: 15px;
 }
 
-/* =================================
-   4. Input and Output Sections
-================================= */
+/* PANELS */
 
 .input-section,
 .output-section {
-    background: var(--surface);
+    position: relative;
+    background: linear-gradient(145deg, rgba(24, 38, 68, .96), rgba(11, 19, 37, .96));
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 28px;
+    border-radius: 20px;
+    padding: 30px;
     margin-bottom: 28px;
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, .28),
+        inset 0 1px 0 rgba(255, 255, 255, .045);
+    transition: transform .3s ease, border-color .3s ease;
+}
+
+.input-section:hover,
+.output-section:hover {
+    border-color: rgba(90, 145, 255, .38);
+    transform: translateY(-3px);
 }
 
 .section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
+    gap: 15px;
+    margin-bottom: 27px;
 }
 
 .section-heading h3 {
-    font-size: 19px;
+    font-size: 20px;
+    font-weight: 750;
 }
 
-/* =================================
-   5. Form Elements
-================================= */
+/* FORM */
 
 .form-group {
-    margin-bottom: 22px;
+    margin-bottom: 23px;
 }
 
 .form-group label {
     display: block;
-    font-size: 14px;
-    font-weight: 600;
+    color: #dce6ff;
+    font-size: 13px;
+    font-weight: 700;
     margin-bottom: 9px;
 }
 
 .form-group select,
 .form-group textarea {
     width: 100%;
-    background: #0b1426;
-    color: var(--text-primary);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 13px 15px;
+    color: var(--text);
+    background: rgba(5, 12, 27, .85);
+    border: 1px solid rgba(120, 150, 210, .2);
+    border-radius: 11px;
+    padding: 14px 16px;
     font-family: inherit;
     font-size: 14px;
     outline: none;
-    transition: border-color 0.2s ease;
+    transition: all .25s ease;
 }
 
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: var(--primary);
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(86, 133, 255, .12);
+}
+
+.form-group select {
+    cursor: pointer;
 }
 
 .form-group textarea {
-    min-height: 250px;
+    min-height: 260px;
     resize: vertical;
     font-family: Consolas, monospace;
-    line-height: 1.7;
+    line-height: 1.8;
+    color: #c9ddff;
 }
 
 .form-group textarea::placeholder {
-    color: #65738d;
+    color: #667894;
 }
 
-/* =================================
-   6. Buttons
-================================= */
+/* BUTTONS */
 
 .action-area {
     display: flex;
@@ -174,127 +203,165 @@ body {
 
 #explainBtn,
 #copyBtn {
-    background: var(--primary);
+    border: 0;
+    border-radius: 11px;
+    padding: 13px 25px;
     color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 12px 22px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 750;
     cursor: pointer;
-    transition: background 0.2s ease;
+    background: linear-gradient(110deg, #3978fa, #6558ed);
+    box-shadow: 0 8px 22px rgba(57, 120, 250, .27);
+    transition: all .25s ease;
 }
 
 #explainBtn:hover,
 #copyBtn:hover:not(:disabled) {
-    background: var(--primary-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(57, 120, 250, .4);
+    filter: brightness(1.12);
+}
+
+#explainBtn:active,
+#copyBtn:active {
+    transform: scale(.97);
+}
+
+#explainBtn:disabled {
+    opacity: .65;
+    cursor: wait;
 }
 
 #copyBtn {
-    padding: 9px 15px;
+    padding: 10px 17px;
     font-size: 12px;
 }
 
 #copyBtn:disabled {
-    opacity: 0.45;
+    opacity: .4;
     cursor: not-allowed;
 }
 
-/* =================================
-   7. Explanation Result Cards
-================================= */
+/* RESULTS */
 
 .result-card {
-    background: #0b1426;
+    background: linear-gradient(145deg, #111f39, #0b1428);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 16px;
+    border-radius: 14px;
+    padding: 23px;
+    margin-bottom: 17px;
+    box-shadow: 0 9px 22px rgba(0, 0, 0, .16);
+    transition: all .25s ease;
+}
+
+.result-card:hover {
+    transform: translateX(4px);
+    border-color: rgba(83, 151, 255, .35);
 }
 
 .result-card h4 {
-    color: #80aaff;
+    color: #83b3ff;
     font-size: 15px;
-    margin-bottom: 12px;
+    margin-bottom: 13px;
+    font-weight: 750;
 }
 
 .result-card p,
 .result-card li {
-    color: var(--text-secondary);
+    color: #b5c3dc;
     font-size: 14px;
 }
 
 .result-card ol,
 .result-card ul {
-    padding-left: 22px;
+    padding-left: 23px;
 }
 
 .result-card li {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    padding-left: 4px;
 }
 
-/* =================================
-   8. Error Message
-================================= */
+/* ERROR */
 
 .error-message {
-    background: rgba(239, 68, 68, 0.12);
-    border: 1px solid rgba(239, 68, 68, 0.4);
-    color: #ff9999;
-    padding: 12px;
-    border-radius: 8px;
+    background: rgba(239, 68, 68, .1);
+    border: 1px solid rgba(239, 68, 68, .4);
+    color: #ffaaaa;
+    padding: 13px 16px;
+    border-radius: 10px;
     margin-bottom: 18px;
 }
 
-/* =================================
-   9. Footer
-================================= */
+/* FOOTER */
 
 .footer {
     text-align: center;
     border-top: 1px solid var(--border);
-    padding: 22px 0;
-    color: var(--text-secondary);
+    padding: 25px 0;
+    color: var(--muted);
     font-size: 12px;
 }
 
-/* =================================
-   10. Responsive Design
-================================= */
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
     .app-container {
-        padding: 18px 14px;
+        padding: 16px;
     }
 
-    .brand h1 {
-        font-size: 21px;
-    }
-
-    .intro-section h2 {
-        font-size: 25px;
+    .main-content {
+        padding-top: 42px;
     }
 
     .input-section,
     .output-section {
-        padding: 18px;
+        padding: 21px;
     }
 
-    .section-heading {
-        gap: 12px;
-        flex-wrap: wrap;
+    .intro-section {
+        margin-bottom: 32px;
     }
 }
 
 @media (max-width: 480px) {
     .header {
         align-items: flex-start;
-        gap: 12px;
         flex-direction: column;
+        gap: 13px;
+        padding: 18px;
+    }
+
+    .brand h1 {
+        font-size: 23px;
     }
 
     .intro-section h2 {
-        font-size: 22px;
+        font-size: 27px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .input-section,
+    .output-section {
+        padding: 17px;
+        border-radius: 15px;
     }
 
     #explainBtn {
@@ -303,5 +370,9 @@ body {
 
     .action-area {
         justify-content: stretch;
+    }
+
+    .form-group textarea {
+        min-height: 210px;
     }
 }
