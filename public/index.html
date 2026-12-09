@@ -1,228 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="AI-powered source code explanation tool for beginners and developers.">
-
+    <meta name="description" content="AI-powered code explanation platform">
     <title>AI Code Explainer</title>
-
-    <!-- External CSS -->
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
-    <!-- Main Application Container -->
-    <div class="app-container">
+<div class="app-container">
 
-        <!-- Website Header -->
-        <header class="header">
-            <div class="brand">
-                <h1>AI Code Explainer</h1>
-                <p>Understand code. Learn smarter.</p>
+    <header class="header">
+        <div class="brand">
+            <h1>AI Code Explainer</h1>
+            <p>Understand code. Learn smarter.</p>
+        </div>
+        <span class="header-tag">AI POWERED</span>
+    </header>
+
+    <!-- AUTHENTICATION -->
+    <section id="authSection" class="auth-section">
+        <div class="auth-card">
+            <h2 id="authTitle">Welcome Back</h2>
+            <p id="authSubtitle">Sign in to continue to your workspace.</p>
+
+            <form id="authForm">
+                <div class="form-group" id="nameGroup" hidden>
+                    <label for="authName">Full Name</label>
+                    <input id="authName" type="text" placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="authEmail">Email Address</label>
+                    <input id="authEmail" type="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input id="authPassword" type="password" placeholder="Enter password" required minlength="8">
+                </div>
+
+                <p id="authError" class="error-message" hidden></p>
+
+                <button type="submit" id="authSubmit">Login</button>
+            </form>
+
+            <p class="auth-switch">
+                <span id="authSwitchText">Don't have an account?</span>
+                <button type="button" id="authSwitch">Create Account</button>
+            </p>
+        </div>
+    </section>
+
+    <!-- MAIN APPLICATION -->
+    <div id="appSection" hidden>
+
+        <nav class="app-nav">
+            <button type="button" class="nav-btn active" data-page="explainerPage">Code Explainer</button>
+            <button type="button" class="nav-btn" data-page="dashboardPage">Dashboard</button>
+            <button type="button" class="nav-btn" data-page="historyPage">History</button>
+
+            <div class="user-area">
+                <span id="userName">User</span>
+                <button type="button" id="logoutBtn">Logout</button>
             </div>
+        </nav>
 
-            <div class="header-tag">
-                AI Powered
-            </div>
-        </header>
+        <!-- EXPLAINER PAGE -->
+        <main id="explainerPage" class="main-content page">
 
-
-        <!-- Main Content -->
-        <main class="main-content">
-
-            <!-- Introduction -->
             <section class="intro-section">
                 <h2>Understand Your Code with AI</h2>
-
-                <p>
-                    Paste your source code, select a programming
-                    language and explanation level to get a
-                    simple AI-generated explanation.
-                </p>
+                <p>Paste your source code and get a simple AI-generated explanation.</p>
             </section>
 
-
-            <!-- Input Section -->
             <section class="input-section">
-
                 <div class="section-heading">
                     <h3>Enter Your Code</h3>
                     <span>Code Input</span>
                 </div>
 
-
-                <!-- Programming Language Selection -->
                 <div class="form-group">
-
-                    <label for="language">
-                        Programming Language
-                    </label>
-
-                    <select id="language" name="language">
-
+                    <label for="language">Programming Language</label>
+                    <select id="language">
                         <option value="Python">Python</option>
-
                         <option value="Java">Java</option>
-
                         <option value="JavaScript">JavaScript</option>
-
                         <option value="C">C</option>
-
                         <option value="C++">C++</option>
-
                     </select>
-
                 </div>
 
-
-                <!-- Explanation Level Selection -->
                 <div class="form-group">
-
-                    <label for="level">
-                        Explanation Level
-                    </label>
-
-                    <select id="level" name="level">
-
+                    <label for="level">Explanation Level</label>
+                    <select id="level">
                         <option value="Beginner">Beginner</option>
-
                         <option value="Advanced">Advanced</option>
-
                     </select>
-
                 </div>
 
-
-                <!-- Source Code Input -->
                 <div class="form-group">
-
-                    <label for="code">
-                        Paste Your Source Code
-                    </label>
-
-                    <textarea
-                        id="code"
-                        name="code"
-                        placeholder="Paste your source code here..."
-                        spellcheck="false"
-                        rows="12"
-                    ></textarea>
-
+                    <label for="code">Paste Your Source Code</label>
+                    <textarea id="code" rows="12" spellcheck="false"
+                        placeholder="Paste your source code here..."></textarea>
                 </div>
 
-
-                <!-- Explain Button -->
                 <div class="action-area">
-
-                    <button type="button" id="explainBtn">
-                        Explain Code
-                    </button>
-
+                    <button type="button" id="explainBtn">Explain Code</button>
                 </div>
-
             </section>
 
-
-            <!-- Output Section -->
             <section class="output-section">
-
                 <div class="section-heading">
-
                     <h3>AI Explanation</h3>
-
-                    <button
-                        type="button"
-                        id="copyBtn"
-                        disabled
-                    >
-                        Copy Result
-                    </button>
-
+                    <button type="button" id="copyBtn" disabled>Copy Result</button>
                 </div>
 
+                <div id="errorMessage" class="error-message" role="alert" hidden></div>
 
-                <!-- Error Message -->
-                <div
-                    id="errorMessage"
-                    class="error-message"
-                    role="alert"
-                    hidden
-                ></div>
-
-
-                <!-- Explanation Result -->
                 <div id="result">
-
-                    <!-- Summary -->
                     <div class="result-card">
-
                         <h4>Code Summary</h4>
-
-                        <p id="summary">
-                            Your code summary will appear here.
-                        </p>
-
+                        <p id="summary">Your code summary will appear here.</p>
                     </div>
 
-
-                    <!-- Step-by-Step Explanation -->
                     <div class="result-card">
-
                         <h4>Step-by-Step Explanation</h4>
-
-                        <ol id="steps">
-
-                            <li>
-                                Your step-by-step explanation
-                                will appear here.
-                            </li>
-
-                        </ol>
-
+                        <ol id="steps"><li>Your explanation will appear here.</li></ol>
                     </div>
 
-
-                    <!-- Suggestions -->
                     <div class="result-card">
-
                         <h4>Issues & Improvements</h4>
-
-                        <ul id="suggestions">
-
-                            <li>
-                                AI suggestions will appear here.
-                            </li>
-
-                        </ul>
-
+                        <ul id="suggestions"><li>AI suggestions will appear here.</li></ul>
                     </div>
-
                 </div>
-
             </section>
 
         </main>
 
+        <!-- DASHBOARD PAGE -->
+        <main id="dashboardPage" class="main-content page" hidden>
+            <section class="intro-section">
+                <h2>Dashboard</h2>
+                <p>Overview of your learning activity.</p>
+            </section>
 
-        <!-- Website Footer -->
-        <footer class="footer">
+            <div class="dashboard-grid">
+                <div class="result-card">
+                    <h3>Total Explanations</h3>
+                    <p id="totalExplanations">0</p>
+                </div>
 
-            <p>
-                AI Code Explainer | MCA Mini Project 2026-27
-            </p>
+                <div class="result-card">
+                    <h3>Feedback Submitted</h3>
+                    <p id="totalFeedback">0</p>
+                </div>
+            </div>
 
-        </footer>
+            <button type="button" id="refreshDashboard">Refresh Dashboard</button>
+        </main>
+
+        <!-- HISTORY PAGE -->
+        <main id="historyPage" class="main-content page" hidden>
+            <section class="intro-section">
+                <h2>Explanation History</h2>
+                <p>Search and revisit your previous explanations.</p>
+            </section>
+
+            <div class="form-group">
+                <input id="historySearch" type="search"
+                    placeholder="Search code or programming language...">
+            </div>
+
+            <div id="historyList">
+                <p>Your explanation history will appear here.</p>
+            </div>
+        </main>
+
+        <!-- FEEDBACK -->
+        <section class="input-section" id="feedbackSection">
+            <h3>Share Your Feedback</h3>
+
+            <div class="form-group">
+                <label for="feedbackRating">Rating</label>
+                <select id="feedbackRating">
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="3">3 - Good</option>
+                    <option value="2">2 - Average</option>
+                    <option value="1">1 - Poor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="feedbackMessage">Your Feedback</label>
+                <textarea id="feedbackMessage" rows="3"
+                    placeholder="Write your feedback..."></textarea>
+            </div>
+
+            <button type="button" id="submitFeedback">Submit Feedback</button>
+            <p id="feedbackStatus" role="status"></p>
+        </section>
 
     </div>
 
+    <footer class="footer">
+        <p>AI Code Explainer | MCA Mini Project 2026-27</p>
+    </footer>
 
-    <!-- External JavaScript -->
-    <script src="script.js"></script>
+</div>
 
+<script src="script.js"></script>
 </body>
-
 </html>
