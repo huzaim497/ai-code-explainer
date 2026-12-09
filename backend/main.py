@@ -1,40 +1,51 @@
+
 import traceback
-from fastapi import FastAPI, HTTPException
+import json
+
+from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel
+from sqlalchemy.orm import Session
 
 from backend.ai_service import explain_code
+from backend.database import engine, Base, get_db
+from backend import models
+from backend.routes import router
+from backend.auth import get_user_id_from_token
 
 
-# Create FastAPI application
 app = FastAPI(
     title="AI Code Explainer API",
     description="AI-based source code explanation backend",
-    version="1.0.0"
+    version="2.0.1"
 )
 
+Base.metadata.create_all(bind=engine)
+app.include_router(router)
 
-# Allow frontend to communicate with backend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://127.0.0.1:5500",
-        "http://localhost:5500"
+        "http://localhost:5500",
+        "http://127.0.0.1:5501",
+        "http://localhost:5501"
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+security = HTTPBearer(auto_error=False)
 
-# Define the structure of incoming requests
+
 class ExplainRequest(BaseModel):
     code: str
     language: str
     level: str
 
 
-# Health check endpoint
 @app.get("/health")
 def health_check():
     return {
@@ -43,11 +54,12 @@ def health_check():
     }
 
 
-# Main code explanation endpoint
 @app.post("/api/explain")
-def explain(request: ExplainRequest):
-
-    # Validate source code
+def explain(
+    request: ExplainRequest,
+    db: Session = Depends(get_db),
+    credentials: HTTPAuthorizationCredentials = Depends(security)
+):
     if not request.code.strip():
         raise HTTPException(
             status_code=400,
@@ -57,10 +69,9 @@ def explain(request: ExplainRequest):
     if len(request.code) > 15000:
         raise HTTPException(
             status_code=400,
-            detail="Source code is too long. Please reduce its length."
+            detail="Source code is too long."
         )
 
-    # Validate programming language
     allowed_languages = [
         "Python", "Java", "JavaScript", "C", "C++"
     ]
@@ -71,7 +82,6 @@ def explain(request: ExplainRequest):
             detail="Unsupported programming language."
         )
 
-    # Validate explanation level
     if request.level not in ["Beginner", "Advanced"]:
         raise HTTPException(
             status_code=400,
@@ -79,16 +89,50 @@ def explain(request: ExplainRequest):
         )
 
     try:
+        # Generate explanation first
         result = explain_code(
             code=request.code,
             language=request.language,
             level=request.level
         )
 
+        # Save to history only if the token is valid
+        user_id = None
+
+        if credentials:
+            try:
+                user_id = get_user_id_from_token(
+                    credentials.credentials
+                )
+            except Exception:
+                user_id = None
+
+        if user_id is not None:
+            user = db.query(models.User).filter(
+                models.User.id == user_id
+            ).first()
+
+            if user:
+                record = models.Explanation(
+                    code=request.code,
+                    language=request.language,
+                    level=request.level,
+                    result=json.dumps(result),
+                    user_id=user.id
+                )
+
+                db.add(record)
+                db.commit()
+
         return result
 
+    except HTTPException:
+        raise
+
     except Exception as error:
+        db.rollback()
         traceback.print_exc()
+
         raise HTTPException(
             status_code=500,
             detail=f"AI explanation failed: {str(error)}"
