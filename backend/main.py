@@ -30,7 +30,9 @@ app.add_middleware(
         "http://127.0.0.1:5500",
         "http://localhost:5500",
         "http://127.0.0.1:5501",
-        "http://localhost:5501"
+        "http://localhost:5501",
+        "https://ai-code-explainer-huzaim497.vercel.app",
+        "https://ai-code-explainer-six-ivory.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -89,14 +91,12 @@ def explain(
         )
 
     try:
-        # Generate explanation first
         result = explain_code(
             code=request.code,
             language=request.language,
             level=request.level
         )
 
-        # Save to history only if the token is valid
         user_id = None
 
         if credentials:
